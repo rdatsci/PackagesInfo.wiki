@@ -1,6 +1,5 @@
-Welcome to the PackagesInfo wiki!
-
-
-fg
-f
-fd
+| Tables        | Are           | 
+| ------------- |:-------------:| 
+| Name          | BBmisc | 
+| col 2 is      | centered      | 
+| zebra stripes | are neat      |  
