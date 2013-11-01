@@ -1,5 +1,8 @@
 | Tables        | Are           | 
 | ------------- |:-------------:| 
 | Name          | BBmisc | 
-| col 2 is      | centered      | 
-| zebra stripes | are neat      |  
+| Summary       | dsfdsfdsfsd     | 
+| CRAN Link | are neat      |  
+| GitHub Link | are neat      |  
+| Maintainer | are neat      |  
+| Developers | are neat      |  
