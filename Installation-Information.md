@@ -14,9 +14,7 @@ devtools::install_github("the_package_name", username="the_github_user_who_hosts
 ```
 will install the current GitHub version. The GitHub README of the package should include this line somewhere at the top of the page. 
 
-If the package contains C code and such stuff, Windows users must have RTools installed and properly setup, i.e., the necessary executables must be in the PATH. 
-
-http://cran.r-project.org/bin/windows/Rtools/
+If the package contains C code and such stuff, Windows users must have [RTools](http://cran.r-project.org/bin/windows/Rtools/) installed and properly setup, i.e., the necessary executables must be in the PATH. 
 
 Developers and Hackers
 ======================
@@ -29,9 +27,7 @@ But only a VERY SMALL percentage of users should be interested in this.
 
 - Clone respective git repo from GitHub
 
-- Have recent version of R properly installed with all build tools. For Windows this will include 
-  
-  http://cran.r-project.org/bin/windows/Rtools/
+- Have recent version of R properly installed with all build tools. For Windows this will include [RTools](http://cran.r-project.org/bin/windows/Rtools/)
 
 - Have R, Rscript (and the binaries of Rtools) in your PATH 
 
