@@ -1,0 +1,177 @@
+Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has his own style - or none at all. What follows is our personal choice. Stick to it if you collaborate with us.
+
+Good alternatives are available here:
+
+Google: http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml
+
+Hadley: http://adv-r.had.co.nz/Style.html
+
+1. **Language:** 
+   Code and documentation is always written in English, never in German.
+   The same holds for file and directory names. There is NO exception. 
+
+1. **File names:**
+   File names end in .R and are meaningful. Don't make them too short, don't make them too long. 
+   No special characters or whitespaces occur in them. Stick to [a-z], [A-Z], [0-9] [_,-] nearly always. 
+
+1. **Tabs and indentation width:**
+   Tabs are converted to spaces and tab with is 2. Configure your editor of choice for this. 
+
+1. **Assignment operator:**
+   Use = instead of <- for assignments. Put one space before and after = in assignments. 
+
+   ```splus 
+   # Good:
+   a = 3
+   ```
+   
+   Bad:
+   ```splus 
+   a <- 3
+   a=3
+   a =3
+   ```
+
+1. **Strings**: Define strings like "hello" instead like 'hello'.
+
+1. **Comments:** Use a single #, on the same level of indentation as the code you comment, 
+   to start a comment line. Do not put a comment on the same line as the code you comment.
+   Combine meaningful identifier names and well written, nearly self-explratory code with
+   short, precise lines of comments. No or too few comments are bad, but too verbose 
+   or unnecessary comments are also bad. 
+
+1. **Function names:**
+   Functions are named camel case style and in "imperative" style. Names have to be meaningful. 
+   Names are important, hence, invest some time to find good, expressive names. 
+   Don't make them too short, don't make them too long. In case of doubt, choose the longer,
+   more expressive name, but don't overdo it. 
+
+   Good:
+   ```splus 
+   doThatThing()
+   ```
+   Bad:
+   ```splus 
+   doThatThingYouKnowWhatIMeanItIsReallyCool()
+   dtt()
+   do.that.thing()
+   dothatthing()
+   do_that_thing()
+   ```
+   Of course, especially the last "bad" example do_that_thing() is used by other, good R coders 
+   and not bad in itself, if used consistently. We just have a different preference. 
+
+1. **Return statement**
+   Try to explicitly use the return statement, especially if your function is longer and you "return".
+   Deviate if your function is shorter, e.g., short anonymous functions. 
+   If function is more like a procedure, i.e., it has no meaningful return value, 
+   use return invisible(NULL). 
+
+1. **if, for, while statements:** 
+   These are (at least semantically) not function calls. 
+   Put a single space after if,while,repeat and before the opening (.
+   Do not write if (ok == TRUE) if ok already is a boolean value. Write if (ok). 
+
+   Good:
+   ```
+   if (ok) {
+   }
+   for (i in 1:10) {
+   }
+   while (not.done) {
+   }
+   ```
+   Bad:
+   ```splus 
+   doThatThingYouKnowWhatIMeanItIsReallyCool()
+   dtt()
+   do.that.thing()
+   dothatthing()
+   do_that_thing()
+
+1. **Variable and function argument names:**
+   Use lowercase letters and separate words with a dot. This allows to visually discriminate functions and
+   arguments / variables. (Yes, in R functions are first-class objects. We can live with that and this won't 
+   hurt or confuse us in 99.999% of cases. If you did not understand this subtle point, do not worry.) 
+   Names have to be meaningful, they are important, hence, invest some time to find good, expressive names. 
+   Don't make them too short, don't make them too long. Here is a rule of thump to decide whether 
+   a name should be shorter or longer: Is the variable used in various places of a long and complicated
+   function after it was introduced? Make the name longer and very precise. Is the variable used in a
+   local, very restricted context? A shorter name is probably not only OK, but even better. 
+
+   Good:
+   ```splus 
+   multiply(a, b)
+   
+   ```
+   Bad:
+   ```splus 
+    # name too long, simply "i" would be OK  
+    for (the.iterator in 1:10) {
+     vec[the.iterator] = 1
+   }
+   dtt
+   do.that.thing
+   dothatthing()
+   do_that_thing()
+   ```
+
+1. **Code distribution in files**:
+   Try to put one single function definition into one .R file. Name the file like the function.  
+   If you have some very short helper functions you can deviate from this. 
+
+1. **Function length and abstraction**:
+   Good functions very often 1 to 3 screen pages. Of course, some complicated tuff sometimes is longer. 
+   If that happens, think about introducing another level of indirection, e.g., more functions. 
+   Maybe this is a good time for refactoring? If your function covers 5000 lines of code, 
+   you are very likely being a retard and maintenance of your code will very likely be impossible. 
+
+1. **Local helper functions defined in parent functions**:
+   Can be OK, if the inner function is only used in the context and pretty simple. Otherwise try to avoid.
+
+1. **Semicolon**: 
+   Do not put a semicolon at the end of a statement. This is R not C. 
+   In VERY rare cases you can put two very short statements and a single line and separate 
+   them with ; like this
+   ```splus 
+   a = 1; b = 2
+   ```
+
+1. Always put a whitespace after a comma in a function call and definition.
+
+   Good:
+   ```splus 
+   f(a, b)
+   ```
+   Bad:
+   ```splus 
+   f(a,b)
+   ```
+
+1. Do not put whitespaces before or after the round brackets (, ) when defining or calling functions.  
+   Good:
+   ```splus 
+   doIt(1, 4)
+   ```
+   Bad:
+   ```splus 
+   doIt( 1, 4)
+   ```
+1. The opening curly bracket goes on the same line as the respective syntactic element it belongs to, 
+   the closing curly bracket goes on its own line. Always add one level of indentation after
+   opening a curly bracket.
+
+   Good:
+   ```splus 
+   for (i in 1:3) {
+     y = y + i
+   }
+   ```
+
+1. **Don't repeat yourself:** Copy-paste code is always an indicator that something is wrong. 
+
+1. Intelligent and experienced people stick to their style definition 99% of the time and 
+   are able to recognize the 1% of cases where deviations are not only OK, but better.
+   In case of doubt, stick to the law. 
+
+
