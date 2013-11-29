@@ -119,7 +119,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    ```
 
    Bad:
-   ```splus 
+   ```splus
    for (i in 1:3) {y = y + i}
 
    for (i in 1:3){
@@ -130,11 +130,11 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    {
      y = y + i
    }
-   ``` 
+   ```
 
 1. **_if_, _for_, _while_ statements:** 
-   These are not function calls. Put a single space after _if_, _while_, _repeat_ and 
-   before following, opening brace (.
+   Put a single space after _if_, _while_, _repeat_ and 
+   before following, opening parenthesis (.
    Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value. Write _if (ok)_. 
    If the body of the statement consists of only one line, the language allows us to omit the curly braces.
    This can be a good thing if it keeps the code together 
@@ -183,14 +183,17 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
 
    ```
 
-1. Do not put whitespaces before or after the round brackets (, ) when defining or calling functions.  
+1. **No extra whitespaces for parenthesis:**
+   Do not put whitespaces before or after the parenthesis ( and ) when defining or calling functions.  
    Good:
    ```splus 
    doIt(1, 4)
    ```
+
    Bad:
    ```splus 
-   doIt( 1, 4)
+   doIt( 1, 4 )
+   doIt (1, 4)
    ```
 
 1. **Return statement:**
