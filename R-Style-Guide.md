@@ -1,4 +1,6 @@
-Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has his own style - or none at all. What follows is our personal choice. Stick to it if you collaborate with us.
+Version 1.0, written by Bernd Bischl
+
+Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has his own style - or none at all. What follows is our personal choice. Stick to it if you collaborate with us on our packages. 
 
 Good alternatives are available here:
 
@@ -8,7 +10,9 @@ Hadley: http://adv-r.had.co.nz/Style.html
 
 Henrik: http://www.maths.lth.se/help/R/RCC/
 
-In some cases we have shamelessly stolen from the guides above, and in quite a few places we deviate. 
+In some cases I have shamelessly stolen from the guides above, and in quite a few places this guide deviates. 
+
+A few side remarks: Nobody really enjoy reading such standard definitions and I can easily imagine more enjoyable things than writing them. And while for some of the following rules arguments could (maybe) be made, why they are good rules, others are based on a subjective feeling of aesthetics or simply what I became accustomed to over the years. If people start arguing religious over where to place curly braces, better go away and talk to less weird guys. In summary, I am not proposing that this is the best set of rules that exists. What is important is that you follow SOME style set. 
 
 1. **Language:** 
    Code and documentation is always written in English, never in German, French or whatever. 
@@ -29,14 +33,38 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
    Indentation width is one tab width, which is 2 spaces. When a line break occurs inside parentheses, 
    do not align the wrapped line with the first character inside the parenthesis, but also indent 2 spaces.
 
+   Good:
+   ```splus 
+   for (i in 1:3) {
+     y = y + i
+   }
+
+   doThatThing(arg1 = "a_long_string_is_passed", arg2 = "a_long_string_is_passed_here_too", 
+     arg3 = "another_long_string")
+
+   ```
+
+   Bad:
+   ```splus 
+
+   for (i in 1:3) {
+   y = y + i
+   print("foo")
+   }
+   
+   doThatThing(arg1 = "a_long_string_is_passed", arg2 = "a_long_string_is_passed_here_too", 
+               arg3 = "another_long_string")
+
+   ``` 
+
 1. **Strings**: 
    Define strings like "hello" instead like 'hello'.
 
 1. **Assignment operator:**
    Use = instead of <- for assignments. Put one space before and after = in assignments. 
 
+   Good:
    ```splus 
-   # Good:
    a = 3
    ```
    
@@ -48,21 +76,47 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
    ```
 
 1. **Spacing around operators and commas:**
-   Place spaces around all binary operators (=, ==, +, -, etc). 
+   Place one space on each side of all binary operators (=, ==, +, -, etc). 
    FIXME: what when passing parameters in a function call?
    No space before a comma, one space after a comma. 
 
+   Good:
+   ```splus 
+   f(a, b)
+
+   f(a + b)
+
+   f(arg = "value")
+   
+   if (a == b) {
+     ...
+   }
+   ```
+
+   Bad:
+   ```splus 
+   f(a,b)
+
+   f(a , b)
+
+   f(a+b)
+
+   if (a==b) {
+     ...
+   }
+   ```
+
 1. **Curly braces:**
-   The opening curly bracket goes on the same line as the respective syntactic element it belongs to and
-   never on its own line. Always have one space before opening {. 
-   The closing curly brace goes on its own line, except if it occurs before an else statement, see below. 
+   The opening curly brace goes on the same line as the respective syntactic element it belongs to and
+   never on its own line. Always have one space before the opening brace {. 
+   The closing curly brace } goes on its own line, except if it occurs before an else statement, see below. 
    
    Good:
    ```splus 
    for (i in 1:3) {
      y = y + i
    }
-   ``` 
+   ```
 
    Bad:
    ```splus 
@@ -78,21 +132,10 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
    }
    ``` 
 
-
-1. Always put a whitespace after a comma in a function call and definition.
-
-   Good:
-   ```splus 
-   f(a, b)
-   ```
-   Bad:
-   ```splus 
-   f(a,b)
-   ```
-
-1. **if, for, while statements:** 
-   These are not function calls. Put a single space after if,while,repeat and before the opening (.
-   Do not write if (ok == TRUE) if ok already is a boolean value. Write if (ok). 
+1. **_if_, _for_, _while_ statements:** 
+   These are not function calls. Put a single space after _if_, _while_, _repeat_ and 
+   before following, opening brace (.
+   Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value. Write _if (ok)_. 
    If the body of the statement consists of only one line, the language allows us to omit the curly braces.
    This can be a good thing if it keeps the code together 
    (less scrolling = better reading and understanding), but should only use this when the
@@ -158,7 +201,8 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
    If function is more like a procedure, i.e., it has no meaningful return value, 
    use return invisible(NULL). 
 
-1. **Semicolon**: 
+1. **One command per line and semicolon**: 
+   Put every statement / command in its own line. 
    Do not put a semicolon at the end of a statement. This is R not C. 
    In VERY rare cases you can put two very short statements and a single line and separate 
    them with ; like this
@@ -230,13 +274,14 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
 1. **Function length and abstraction**:
    Good functions very often 1 to 3 screen pages. Of course, some complicated tuff sometimes is longer. 
    If that happens, think about introducing another level of indirection, e.g., more functions. 
-   Maybe this is a good time for refactoring? If your function covers 5000 lines of code, 
-   you are very likely being a retard and maintenance of your code will very likely be impossible. 
+   Maybe this is a good time for refactoring? If your function or source file covers 5000 lines of code
+   (Have seen those. Not just once.)
+   _you are doing it wrong_ - and your code will not be maintainable.
 
 1. **Local helper functions defined in parent functions**:
    Can be OK, if the inner function is only used in the context and pretty simple. Otherwise try to avoid.
 
-
+1. Nearly never use global variables.
 
 1. **Object-oriented programming:**
    Use S3 instead of S4. S4 results in code bloat without real benefits. Yes, S3 sucks too, 
@@ -251,3 +296,6 @@ In some cases we have shamelessly stolen from the guides above, and in quite a f
    Intelligent and experienced people stick to their style definition 99% of the time and 
    are able to recognize the 1% of cases where deviations are not only OK, but better.
    In case of doubt, stick to the law. 
+
+1. **The existing code base always has preference**
+   If the style of an already existing project differs from the above, stick to its style. 
