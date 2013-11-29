@@ -1,6 +1,6 @@
 Version 1.0, written by Bernd Bischl
 
-Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has his own style - or none at all. What follows is our personal choice. Stick to it if you collaborate with us on our packages. 
+Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has their own style - or none at all. 
 
 Good alternatives are available here:
 
@@ -12,7 +12,7 @@ Henrik: http://www.maths.lth.se/help/R/RCC/
 
 In some cases I have shamelessly stolen from the guides above, and in quite a few places this guide deviates. 
 
-A few side remarks: Nobody really enjoy reading such standard definitions and I can easily imagine more enjoyable things than writing them. And while for some of the following rules arguments could (maybe) be made, why they are good rules, others are based on a subjective feeling of aesthetics or simply what I became accustomed to over the years. If people start arguing religious over where to place curly braces, better go away and talk to less weird guys. In summary, I am not proposing that this is the best set of rules that exists. What is important is that you follow SOME style set. 
+A few side remarks: Nobody really enjoys reading such standard definitions and I can easily imagine more enjoyable things than writing them. And while for some of the following rules arguments could (maybe) be made, why they are good rules, others are based on a subjective feeling of aesthetics or simply what I became accustomed to over the years. If people start arguing religiously over where to place curly braces, better go away and talk to less weird guys. In summary, I am not proposing that this is the best set of rules that exists. What is important is that you follow SOME style set. What follows is our personal choice. Stick to it if you collaborate with us on our packages. 
 
 1. **Language:** 
    Code and documentation is always written in English, never in German, French or whatever. 
@@ -61,18 +61,16 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    Define strings like "hello" instead like 'hello'.
 
 1. **Assignment operator:**
-   Use = instead of <- for assignments. Put one space before and after = in assignments. 
-
-   Good:
+   Use = instead of <- for assignments. 
+ 
+  Good:
    ```splus
    a = 3
    ```
-   
+
    Bad:
    ```splus
    a <- 3
-   a=3
-   a =3
    ```
 
 1. **Spacing around operators and commas:**
@@ -82,6 +80,8 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
 
    Good:
    ```splus
+   a = 3
+
    f(a, b)
 
    f(a + b)
@@ -95,6 +95,10 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
 
    Bad:
    ```splus
+   a=3
+
+   a =3
+
    f(a,b)
 
    f(a , b)
@@ -109,7 +113,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
 1. **Curly braces:**
    The opening curly brace goes on the same line as the respective syntactic element it belongs to and
    never on its own line. Always have one space before the opening brace {. 
-   The closing curly brace } goes on its own line, except if it occurs before an else statement, see below. 
+   The closing curly brace } goes on its own line, except if it occurs before an _else_ statement, see below. 
    
    Good:
    ```splus
@@ -133,15 +137,16 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    ```
 
 1. **_if_, _for_, _while_ statements:** 
-   Put a single space after _if_, _while_, _repeat_ and 
-   before following, opening parenthesis (.
+   Put a single space in between _if_, _while_, _repeat_ and 
+   its following, opening parenthesis (.
    Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value. Write _if (ok)_. 
    If the body of the statement consists of only one line, the language allows us to omit the curly braces.
    This can be a good thing if it keeps the code together 
-   (less scrolling = better reading and understanding), but should only use this when the
-   code structure is very simple, not with, e.g., complicated nested if-statements. If you use it,
-   always put the single line body one a separate line and indent it. 
-   If in doubt, always use the braces. If an
+   (less scrolling = better reading and understanding), but you should only use this when the
+   code structure is very simple, not with, e.g., complicated, nested _if_ statements. If you use it,
+   always put the single line body on a separate line and indent it. 
+   If in doubt, always use the braces. If you use curly braces with _else_, the curly brace before the 
+   _else_ goes on the same line as the _else_.
 
    Good:
    ```splus
@@ -175,10 +180,10 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    }
 
    if (condition) {
-     ..
+     ...
    }
    else {
-     one or more lines
+     ...
    }
 
    ```
@@ -201,8 +206,36 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    of the last evaluated expression of the called function, especially if your function is 
    longer and you "return" in multiple places.
    Deviate if your function is shorter, e.g., for short anonymous functions. 
-   If function is more like a procedure, i.e., it has no meaningful return value, 
+   If your function is more like a procedure, i.e., it has no meaningful return value, 
    use return invisible(NULL). 
+
+   Good:
+   ```splus 
+   calculateStuff = function(n) {
+     if (n = 0)
+       return(-1)
+     y = 123
+     return(y)
+   }
+   
+   sapply(1:10,. function(x) x^2) 
+
+   showStuffOnConsole = function() {
+     message("Hello")
+     invisible(NULL)
+   }
+   ```
+
+   Bad:
+   ```splus 
+   calculateStuff = function(n) {
+     if (n = 0)
+       -1
+     y = 123
+   }
+
+   sapply(1:10,. function(x) return(x^2)) 
+   ```
 
 1. **One command per line and semicolon**: 
    Put every statement / command in its own line. 
