@@ -34,7 +34,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    do not align the wrapped line with the first character inside the parenthesis, but also indent 2 spaces.
 
    Good:
-   ```splus 
+   ```splus
    for (i in 1:3) {
      y = y + i
    }
@@ -45,7 +45,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    ```
 
    Bad:
-   ```splus 
+   ```splus
 
    for (i in 1:3) {
    y = y + i
