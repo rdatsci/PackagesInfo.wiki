@@ -6,6 +6,10 @@ Google: http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml
 
 Hadley: http://adv-r.had.co.nz/Style.html
 
+Henrik: http://www.maths.lth.se/help/R/RCC/
+
+In some cases we have shamelessly stolen from the guides above, and in quite a few places we deviate. 
+
 1. **Language:** 
    Code and documentation is always written in English, never in German, French or whatever. 
    The same holds for file and directory names.
@@ -14,8 +18,19 @@ Hadley: http://adv-r.had.co.nz/Style.html
    File names end in .R and are meaningful. Don't make them too short, don't make them too long. 
    No special characters or whitespaces occur in them. Stick to [a-z], [A-Z], [0-9] [_,-] nearly always. 
 
-1. **Tabs and indentation width:**
-   Tabs are converted to spaces and tab with is 2. Configure your editor of choice for this. 
+1. **Line length:**
+   Maximum line length is somewhere between 80 and 100 characters.
+
+1. **Tabs:**
+   Tabs are converted to spaces and tab width is 2. Configure your editor of choice for this. 
+
+1. **Indentation:**
+   Always indent one level after opening a curly brace and remove one level after closing one. 
+   Indentation width is one tab width, which is 2 spaces. When a line break occurs inside parentheses, 
+   do not align the wrapped line with the first character inside the parenthesis, but also indent 2 spaces.
+
+1. **Strings**: 
+   Define strings like "hello" instead like 'hello'.
 
 1. **Assignment operator:**
    Use = instead of <- for assignments. Put one space before and after = in assignments. 
@@ -32,8 +47,124 @@ Hadley: http://adv-r.had.co.nz/Style.html
    a =3
    ```
 
-1. **Strings**: 
-   Define strings like "hello" instead like 'hello'.
+1. **Spacing around operators and commas:**
+   Place spaces around all binary operators (=, ==, +, -, etc). 
+   FIXME: what when passing parameters in a function call?
+   No space before a comma, one space after a comma. 
+
+1. **Curly braces:**
+   The opening curly bracket goes on the same line as the respective syntactic element it belongs to and
+   never on its own line. Always have one space before opening {. 
+   The closing curly brace goes on its own line, except if it occurs before an else statement, see below. 
+   
+   Good:
+   ```splus 
+   for (i in 1:3) {
+     y = y + i
+   }
+   ``` 
+
+   Bad:
+   ```splus 
+   for (i in 1:3) {y = y + i}
+
+   for (i in 1:3){
+     y = y + i
+   }
+
+   for (i in 1:3)
+   {
+     y = y + i
+   }
+   ``` 
+
+
+1. Always put a whitespace after a comma in a function call and definition.
+
+   Good:
+   ```splus 
+   f(a, b)
+   ```
+   Bad:
+   ```splus 
+   f(a,b)
+   ```
+
+1. **if, for, while statements:** 
+   These are not function calls. Put a single space after if,while,repeat and before the opening (.
+   Do not write if (ok == TRUE) if ok already is a boolean value. Write if (ok). 
+   If the body of the statement consists of only one line, the language allows us to omit the curly braces.
+   This can be a good thing if it keeps the code together 
+   (less scrolling = better reading and understanding), but should only use this when the
+   code structure is very simple, not with, e.g., complicated nested if-statements. If you use it,
+   always put the single line body one a separate line and indent it. 
+   If in doubt, always use the braces. If an
+
+   Good:
+   ```splus
+   if (condition) {
+     ...
+   }
+
+   if (condition) {
+     ...
+   } else {
+     ...
+   }
+
+   # in rare cases OK
+   if (condition)
+     x = 1
+
+   for (i in 1:10) {
+     ...
+   }
+
+   while (not.done) {
+     ...
+   }
+   ```
+
+   Bad:
+   ```splus
+   if(condition) {
+     ...
+   }
+
+   if (condition) {
+     ..
+   }
+   else {
+     one or more lines
+   }
+
+   ```
+
+1. Do not put whitespaces before or after the round brackets (, ) when defining or calling functions.  
+   Good:
+   ```splus 
+   doIt(1, 4)
+   ```
+   Bad:
+   ```splus 
+   doIt( 1, 4)
+   ```
+
+1. **Return statement:**
+   Try to explicitly use the return statement and do not rely on R's convention to return the value
+   of the last evaluated expression of the called function, especially if your function is 
+   longer and you "return" in multiple places.
+   Deviate if your function is shorter, e.g., for short anonymous functions. 
+   If function is more like a procedure, i.e., it has no meaningful return value, 
+   use return invisible(NULL). 
+
+1. **Semicolon**: 
+   Do not put a semicolon at the end of a statement. This is R not C. 
+   In VERY rare cases you can put two very short statements and a single line and separate 
+   them with ; like this
+   ```splus 
+   a = 1; b = 2
+   ```
 
 1. **Comments:** 
    Use a single #, on the same level of indentation as the code you comment, 
@@ -43,7 +174,7 @@ Hadley: http://adv-r.had.co.nz/Style.html
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad. 
 
 1. **Function names:**
-   Functions are named in "imperative" style, written in camel case style and the name begins 
+   Functions are named in "verb style", written in camel case and the name begins 
    with a lowercase letter. Names have to be meaningful and are important, hence, 
    invest some time to find good, expressive names. 
    Don't make them too short, don't make them too long. In case of doubt, choose the longer,
@@ -64,37 +195,6 @@ Hadley: http://adv-r.had.co.nz/Style.html
    Of course, especially the last "bad" example do_that_thing() is used by other, good R coders 
    and not bad in itself, if used consistently. We just have a different preference. 
 
-1. **Return statement:**
-   Try to explicitly use the return statement, especially if your function is longer and you "return".
-   Deviate if your function is shorter, e.g., short anonymous functions. 
-   If function is more like a procedure, i.e., it has no meaningful return value, 
-   use return invisible(NULL). 
-
-1. **if, for, while statements:** 
-   These are not function calls. Put a single space after if,while,repeat and before the opening (.
-   Do not write if (ok == TRUE) if ok already is a boolean value. Write if (ok). 
-   If the body of the statement consists of only one line, the language allows us to omit the curly braces.
-   This can be a good thing if it keeps the code together 
-   (less scrolling = better reading and understanding), but should only use this when the
-   code structure is very simple, not with, e.g., complicated nested if-statements. 
-   If in doubt, always use the braces. 
-
-   Good:
-   ```
-   if (ok) {
-   }
-   for (i in 1:10) {
-   }
-   while (not.done) {
-   }
-   ```
-   Bad:
-   ```splus 
-   doThatThingYouKnowWhatIMeanItIsReallyCool()
-   dtt()
-   do.that.thing()
-   dothatthing()
-   do_that_thing()
 
 1. **Variable and function argument names:**
    Use lowercase letters and separate words with a dot. This allows to visually discriminate functions and
@@ -136,44 +236,13 @@ Hadley: http://adv-r.had.co.nz/Style.html
 1. **Local helper functions defined in parent functions**:
    Can be OK, if the inner function is only used in the context and pretty simple. Otherwise try to avoid.
 
-1. **Semicolon**: 
-   Do not put a semicolon at the end of a statement. This is R not C. 
-   In VERY rare cases you can put two very short statements and a single line and separate 
-   them with ; like this
-   ```splus 
-   a = 1; b = 2
-   ```
 
-1. Always put a whitespace after a comma in a function call and definition.
 
-   Good:
-   ```splus 
-   f(a, b)
-   ```
-   Bad:
-   ```splus 
-   f(a,b)
-   ```
-
-1. Do not put whitespaces before or after the round brackets (, ) when defining or calling functions.  
-   Good:
-   ```splus 
-   doIt(1, 4)
-   ```
-   Bad:
-   ```splus 
-   doIt( 1, 4)
-   ```
-1. The opening curly bracket goes on the same line as the respective syntactic element it belongs to, 
-   the closing curly bracket goes on its own line. Always add one level of indentation after
-   opening a curly bracket.
-
-   Good:
-   ```splus 
-   for (i in 1:3) {
-     y = y + i
-   }
-   ```
+1. **Object-oriented programming:**
+   Use S3 instead of S4. S4 results in code bloat without real benefits. Yes, S3 sucks too, 
+   but less so. No final verdict on reference classes. Where an OO-style of programming makes sense for
+   your R project cannot be answered in general. If you need to define your own abstract data types and
+   respective operations on them, it likely does. 
 
 1. **Don't repeat yourself:** 
    Copy-paste code is always an indicator that something is wrong. 
@@ -182,4 +251,3 @@ Hadley: http://adv-r.had.co.nz/Style.html
    Intelligent and experienced people stick to their style definition 99% of the time and 
    are able to recognize the 1% of cases where deviations are not only OK, but better.
    In case of doubt, stick to the law. 
-
