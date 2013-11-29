@@ -55,7 +55,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    doThatThing(arg1 = "a_long_string_is_passed", arg2 = "a_long_string_is_passed_here_too", 
                arg3 = "another_long_string")
 
-   ``` 
+   ```
 
 1. **Strings**: 
    Define strings like "hello" instead like 'hello'.
@@ -64,12 +64,12 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    Use = instead of <- for assignments. Put one space before and after = in assignments. 
 
    Good:
-   ```splus 
+   ```splus
    a = 3
    ```
    
    Bad:
-   ```splus 
+   ```splus
    a <- 3
    a=3
    a =3
@@ -81,7 +81,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    No space before a comma, one space after a comma. 
 
    Good:
-   ```splus 
+   ```splus
    f(a, b)
 
    f(a + b)
@@ -94,7 +94,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    ```
 
    Bad:
-   ```splus 
+   ```splus
    f(a,b)
 
    f(a , b)
@@ -112,7 +112,7 @@ A few side remarks: Nobody really enjoy reading such standard definitions and I 
    The closing curly brace } goes on its own line, except if it occurs before an else statement, see below. 
    
    Good:
-   ```splus 
+   ```splus
    for (i in 1:3) {
      y = y + i
    }
