@@ -7,8 +7,8 @@ Google: http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml
 Hadley: http://adv-r.had.co.nz/Style.html
 
 1. **Language:** 
-   Code and documentation is always written in English, never in German.
-   The same holds for file and directory names. There is NO exception. 
+   Code and documentation is always written in English, never in German, French or whatever. 
+   The same holds for file and directory names.
 
 1. **File names:**
    File names end in .R and are meaningful. Don't make them too short, don't make them too long. 
@@ -32,17 +32,20 @@ Hadley: http://adv-r.had.co.nz/Style.html
    a =3
    ```
 
-1. **Strings**: Define strings like "hello" instead like 'hello'.
+1. **Strings**: 
+   Define strings like "hello" instead like 'hello'.
 
-1. **Comments:** Use a single #, on the same level of indentation as the code you comment, 
-   to start a comment line. Do not put a comment on the same line as the code you comment.
-   Combine meaningful identifier names and well written, nearly self-explratory code with
-   short, precise lines of comments. No or too few comments are bad, but too verbose 
-   or unnecessary comments are also bad. 
+1. **Comments:** 
+   Use a single #, on the same level of indentation as the code you comment, 
+   to start a comment line. Usually, you should not put a comment on the same line as the code you comment.
+   Combine meaningful identifier names and well written code, which is as self-documenting as possible
+   with short, precise lines of comments. Complicated stuff needs lengthier comments. 
+   No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad. 
 
 1. **Function names:**
-   Functions are named camel case style and in "imperative" style. Names have to be meaningful. 
-   Names are important, hence, invest some time to find good, expressive names. 
+   Functions are named in "imperative" style, written in camel case style and the name begins 
+   with a lowercase letter. Names have to be meaningful and are important, hence, 
+   invest some time to find good, expressive names. 
    Don't make them too short, don't make them too long. In case of doubt, choose the longer,
    more expressive name, but don't overdo it. 
 
@@ -61,16 +64,20 @@ Hadley: http://adv-r.had.co.nz/Style.html
    Of course, especially the last "bad" example do_that_thing() is used by other, good R coders 
    and not bad in itself, if used consistently. We just have a different preference. 
 
-1. **Return statement**
+1. **Return statement:**
    Try to explicitly use the return statement, especially if your function is longer and you "return".
    Deviate if your function is shorter, e.g., short anonymous functions. 
    If function is more like a procedure, i.e., it has no meaningful return value, 
    use return invisible(NULL). 
 
 1. **if, for, while statements:** 
-   These are (at least semantically) not function calls. 
-   Put a single space after if,while,repeat and before the opening (.
+   These are not function calls. Put a single space after if,while,repeat and before the opening (.
    Do not write if (ok == TRUE) if ok already is a boolean value. Write if (ok). 
+   If the body of the statement consists of only one line, the language allows us to omit the curly braces.
+   This can be a good thing if it keeps the code together 
+   (less scrolling = better reading and understanding), but should only use this when the
+   code structure is very simple, not with, e.g., complicated nested if-statements. 
+   If in doubt, always use the braces. 
 
    Good:
    ```
@@ -168,10 +175,11 @@ Hadley: http://adv-r.had.co.nz/Style.html
    }
    ```
 
-1. **Don't repeat yourself:** Copy-paste code is always an indicator that something is wrong. 
+1. **Don't repeat yourself:** 
+   Copy-paste code is always an indicator that something is wrong. 
 
-1. Intelligent and experienced people stick to their style definition 99% of the time and 
+1. **Exceptions to the rules:**
+   Intelligent and experienced people stick to their style definition 99% of the time and 
    are able to recognize the 1% of cases where deviations are not only OK, but better.
    In case of doubt, stick to the law. 
-
 
