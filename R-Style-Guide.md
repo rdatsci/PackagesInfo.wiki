@@ -240,7 +240,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 1. **One command per line and semicolon**: 
    Put every statement / command in its own line. 
    Do not put a semicolon at the end of a statement. This is R not C. 
-   In VERY rare cases you can put two very short statements and a single line and separate 
+   In VERY rare cases you might put two very short statements on the same single line and separate 
    them with ; like this
    ```splus 
    a = 1; b = 2
@@ -272,12 +272,9 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    dothatthing()
    do_that_thing()
    ```
-   Of course, especially the last "bad" example do_that_thing() is used by other, good R coders 
-   and not bad in itself, if used consistently. We just have a different preference. 
-
 
 1. **Variable and function argument names:**
-   Use lowercase letters and separate words with a dot. This allows to visually discriminate functions and
+   Use lowercase letters and separate words with a dot. This allows to visually discriminate functions from
    arguments / variables. (Yes, in R functions are first-class objects. We can live with that and this won't 
    hurt or confuse us in 99.999% of cases. If you did not understand this subtle point, do not worry.) 
    Names have to be meaningful, they are important, hence, invest some time to find good, expressive names. 
@@ -288,19 +285,27 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 
    Good:
    ```splus 
-   multiply(a, b)
-   
+   multiply = function(a, b)
+
+   writeLinesToFile = function(file.path, lines, show.info = TRUE) {
+     ...
+   }
+
+   for (i in 1:10) {
+     vec[i] = 1
+   }
    ```
+
    Bad:
    ```splus 
-    # name too long, simply "i" would be OK  
-    for (the.iterator in 1:10) {
+   writeLinesToFile = function(filePath, lines, showInfo = TRUE) {
+     ...
+   }
+
+   # name too long, simply "i" would be OK  
+   for (the.iterator in 1:10) {
      vec[the.iterator] = 1
    }
-   dtt
-   do.that.thing
-   dothatthing()
-   do_that_thing()
    ```
 
 1. **Code distribution in files**:
@@ -308,22 +313,24 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    If you have some very short helper functions you can deviate from this. 
 
 1. **Function length and abstraction**:
-   Good functions very often 1 to 3 screen pages. Of course, some complicated tuff sometimes is longer. 
-   If that happens, think about introducing another level of indirection, e.g., more functions. 
-   Maybe this is a good time for refactoring? If your function or source file covers 5000 lines of code
+   Good functions very often cover 1 to 3 screen pages. 
+   Of course, some complicated stuff sometimes is longer. 
+   If that happens, think about introducing another level of indirection, e.g., more functions
+   or data types. Maybe this is a good time for refactoring? 
+   If your function or source file covers 5000 lines of code
    (Have seen those. Not just once.)
    _you are doing it wrong_ - and your code will not be maintainable.
 
-1. **Local helper functions defined in parent functions**:
-   Can be OK, if the inner function is only used in the context and pretty simple. Otherwise try to avoid.
+1. **Local helper functions defined in a parent function**:
+   Can be OK, if the inner function is only used in this context and pretty simple. Otherwise try to avoid.
 
-1. Nearly never use global variables.
+1. **Nearly never use global variables.**
 
 1. **Object-oriented programming:**
    Use S3 instead of S4. S4 results in code bloat without real benefits. Yes, S3 sucks too, 
-   but less so. No final verdict on reference classes. Where an OO-style of programming makes sense for
+   but less so. No final verdict on reference classes. Whether an OO-style of programming makes sense for
    your R project cannot be answered in general. If you need to define your own abstract data types and
-   respective operations on them, it likely does. 
+   respective operations on them, it likely does make sense to use OO. 
 
 1. **Don't repeat yourself:** 
    Copy-paste code is always an indicator that something is wrong. 
