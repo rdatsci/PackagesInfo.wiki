@@ -139,7 +139,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 1. **_if_, _for_, _while_ statements:** 
    Put a single space in between _if_, _while_, _repeat_ and 
    its following, opening parenthesis (.
-   Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value. Write _if (ok)_. 
+   Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value, write _if (ok)_. 
    If the body of the statement consists of only one line, the language allows us to omit the curly braces.
    This can be a good thing if it keeps the code together 
    (less scrolling = better reading and understanding), but you should only use this when the
@@ -218,7 +218,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
      return(y)
    }
    
-   sapply(1:10,. function(x) x^2) 
+   sapply(1:10, function(x) x^2) 
 
    showStuffOnConsole = function() {
      message("Hello")
@@ -234,7 +234,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
      y = 123
    }
 
-   sapply(1:10,. function(x) return(x^2)) 
+   sapply(1:10, function(x) return(x^2)) 
    ```
 
 1. **One command per line and semicolon**: 
@@ -249,7 +249,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 1. **Comments:** 
    Use a single #, on the same level of indentation as the code you comment, 
    to start a comment line. Usually, you should not put a comment on the same line as the code you comment.
-   Combine meaningful identifier names and well written code, which is as self-documenting as possible
+   Combine meaningful identifier names and well written code, which is as self-documenting as possible,
    with short, precise lines of comments. Complicated stuff needs lengthier comments. 
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad. 
 
@@ -281,11 +281,14 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    Don't make them too short, don't make them too long. Here is a rule of thump to decide whether 
    a name should be shorter or longer: Is the variable used in various places of a long and complicated
    function after it was introduced? Make the name longer and very precise. Is the variable used in a
-   local, very restricted context? A shorter name is probably not only OK, but even better. 
+   local, very restricted context only and its meaning pretty clear from the context? 
+   A shorter name is probably not only OK, but even better. 
 
    Good:
    ```splus 
-   multiply = function(a, b)
+   multiply = function(a, b) {
+     ...
+   }
 
    writeLinesToFile = function(file.path, lines, show.info = TRUE) {
      ...
@@ -320,7 +323,8 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    See how we also document the argument and return types in a formal fashion? Always do that. 
    Yes, R is a dynamically typed language but in more than 90% of my function definitions 
    I have a certain type in mind for my function arguments. This holds true for many R packages, but very
-   often this information is not easily available from the help page. 
+   often this information is not easily available from the help page. Also mention the default value,
+   even if it is visible in the usage line. 
    
    ```splus
 
@@ -336,6 +340,10 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    An S3 object of a class you defined in the same package. 
    #' @param obj [\code{\link{MyS3Class}}]\cr
    #'   A nice object. 
+
+   Data type for returned object.
+   #' @return [\code{integer(1)}]\cr
+   #'   Returns the length of the vector.
    
    ```
 
@@ -371,5 +379,5 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    are able to recognize the 1% of cases where deviations are not only OK, but better.
    In case of doubt, stick to the law. 
 
-1. **The existing code base always has preference**
+1. **The existing code base always has preference:**
    If the style of an already existing project differs from the above, stick to its style. 
