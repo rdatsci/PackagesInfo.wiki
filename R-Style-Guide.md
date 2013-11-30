@@ -308,6 +308,33 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    }
    ```
 
+1. **Documenting and argument checks**:
+   Use roxygen2 to document your functions. Educate yourself here, see section "Documentation":
+   http://adv-r.had.co.nz/#package-development
+   A function is documented like this 
+   https://github.com/berndbischl/BBmisc/blob/master/R/clipString.R
+   See how we also document the argument and return types in a formal fashion? Always do that. 
+   Yes, R is a dynamically typed language but in more than 90% of my function definitions 
+   I have a certain type in mind for my function arguments. This holds true for many R packages, but very
+   often this information is not easily available from the help page. 
+   
+   ```splus
+
+   A scalar integer parameter
+   #' @param n [\code{integer(1)}]\cr
+   #'   My argument. 
+   #'   Default is 1. 
+
+   An integer vector of arbitrary size
+   #' @param x [\code{integer}]\cr
+   #'   The vector. 
+
+   An S3 object of a class you defined in the same package. 
+   #' @param obj [\code{\link{MyS3Class}}]\cr
+   #'   A nice object. 
+   
+   ```
+
 1. **Code distribution in files**:
    Try to put one single function definition into one .R file. Name the file like the function.  
    If you have some very short helper functions you can deviate from this. 
