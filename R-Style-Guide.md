@@ -310,9 +310,13 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 
 1. **Documenting and argument checks**:
    Use roxygen2 to document your functions. Educate yourself here, see section "Documentation":
+
    http://adv-r.had.co.nz/#package-development
+
    A function is documented like this 
+
    https://github.com/berndbischl/BBmisc/blob/master/R/clipString.R
+
    See how we also document the argument and return types in a formal fashion? Always do that. 
    Yes, R is a dynamically typed language but in more than 90% of my function definitions 
    I have a certain type in mind for my function arguments. This holds true for many R packages, but very
