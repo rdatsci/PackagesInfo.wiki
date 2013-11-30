@@ -10,6 +10,12 @@ Hadley: http://adv-r.had.co.nz/Style.html
 
 Henrik: http://www.maths.lth.se/help/R/RCC/
 
+FIXMEs:
+
+- add a note on FIXMEs :)
+
+- check the above sites for nice stuff I forgot
+
 In some cases I have shamelessly stolen from the guides above, and in quite a few places this guide deviates. 
 
 A few side remarks: Nobody really enjoys reading such standard definitions and I can easily imagine more enjoyable things than writing them. And while for some of the following rules arguments could (maybe) be made, why they are good rules, others are based on a subjective feeling of aesthetics or simply what I became accustomed to over the years. If people start arguing religiously over where to place curly braces, better go away and talk to less weird guys. In summary, I am not proposing that this is the best set of rules that exists. What is important is that you follow SOME style set. What follows is our personal choice. Stick to it if you collaborate with us on our packages. 
