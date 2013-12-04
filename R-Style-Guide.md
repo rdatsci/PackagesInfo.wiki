@@ -251,8 +251,9 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    ```
 
 1. **Comments:** 
-   Use a single '#', not two '##', on the same level of indentation as the code you comment, 
-   to start a comment line. Usually, you should not put a comment on the same line as the code you comment.
+   Use a single '#' (not two '##'), then one space, on the same level of indentation as 
+   the code you comment, to start a comment line. 
+   Usually, you should not put a comment on the same line as the code you comment.
    Combine meaningful identifier names and well written code, which is as self-documenting as possible,
    with short, precise lines of comments. Complicated stuff needs lengthier comments. 
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad. 
@@ -371,7 +372,7 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 
 1. **FIXMEs**: 
    If you discover something bad or suspicious, and it is not a bug which you enter into the issue tracker, 
-   comment the problem and add '#FIXME:'.
+   comment the problem and add '#FIXME:'. Do not use 'TODO' instead. 
    Be precise in the description and err on the side of verbosity, otherwise other people 
    (possibly including yourself) will not understand what you meant when they read this in the future. 
    If you use a proper editor, it will help you searching through these issues later. 
