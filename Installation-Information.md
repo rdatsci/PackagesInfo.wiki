@@ -27,6 +27,9 @@ But only a VERY SMALL percentage of users should be interested in this.
 
 - Clone respective git repo from GitHub
 
+- Read this to get the Makefile tools:
+  https://github.com/tudo-r/makeR/blob/master/README.md
+
 - Have recent version of R properly installed with all build tools. For Windows this will include [RTools](http://cran.r-project.org/bin/windows/Rtools/)
 
 - Have R, Rscript (and the binaries of Rtools) in your PATH 
