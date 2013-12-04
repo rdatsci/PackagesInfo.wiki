@@ -8,7 +8,7 @@ Google: http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml
 
 Hadley: http://adv-r.had.co.nz/Style.html
 
-Henrik: http://www.maths.lth.se/help/R/RCC/
+Henrik: http://aroma-project.org/developers/RCC
 
 FIXMEs:
 
