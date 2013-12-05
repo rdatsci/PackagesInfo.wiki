@@ -1,6 +1,10 @@
 Version 1.0, written by Bernd Bischl
 
-Every programmer knows that code is read more than it is written. Not having a consistent coding style is error prone and annoying for the reader. It also looks very unprofessional. Of course, such a style convention should have been defined on the language level many, many years ago by R core. Unfortunately, it was not. So now every group or single package developer has their own style - or none at all. 
+Every programmer knows that code is read more than it is written. Not having a consistent coding style
+is error prone and annoying for the reader. It also looks very unprofessional. 
+Of course, such a style convention should have been defined on the language level many, many years ago
+by R core. Unfortunately, it was not. So now every group or single package developer has their 
+own style - or none at all. 
 
 Good alternatives are available here:
 
@@ -14,9 +18,17 @@ FIXMEs:
 
 - check the above sites for nice stuff I forgot
 
-In some cases I have shamelessly stolen from the guides above, and in quite a few places this guide deviates. 
+In some cases I have shamelessly stolen from the guides above, and in quite a few places this
+guide deviates. 
 
-A few side remarks: Nobody really enjoys reading such standard definitions and I can easily imagine more enjoyable things than writing them. And while for some of the following rules arguments could (maybe) be made, why they are good rules, others are based on a subjective feeling of aesthetics or simply what I became accustomed to over the years. If people start arguing religiously over where to place curly braces, better go away and talk to less weird guys. In summary, I am not proposing that this is the best set of rules that exists. What is important is that you follow SOME style set. What follows is our personal choice. Stick to it if you collaborate with us on our packages. 
+A few side remarks: Nobody really enjoys reading such standard definitions and I can easily imagine
+more enjoyable things than writing them. And while for some of the following rules arguments
+could (maybe) be made, why they are good rules, others are based on a subjective feeling of
+aesthetics or simply what I became accustomed to over the years. If people start arguing religiously
+over where to place curly braces, better go away and talk to less weird guys. 
+In summary, I am not proposing that this is the best set of rules that exists.
+What is important is that you follow SOME style set. What follows is our personal choice. 
+Stick to it if you collaborate with us on our packages. 
 
 1. **Language:** 
    Code and documentation is always written in English, never in German, French or whatever. 
@@ -117,7 +129,8 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
 1. **Curly braces:**
    The opening curly brace goes on the same line as the respective syntactic element it belongs to and
    never on its own line. Always have one space before the opening brace {. 
-   The closing curly brace } goes on its own line, except if it occurs before an _else_ statement, see below. 
+   The closing curly brace } goes on its own line, except if it occurs before an _else_ statement, 
+   see below. 
    
    Good:
    ```splus
@@ -279,8 +292,9 @@ A few side remarks: Nobody really enjoys reading such standard definitions and I
    ```
 
 1. **Variable and function argument names:**
-   Use lowercase letters and separate words with a dot. This allows to visually discriminate functions from
-   arguments / variables. (Yes, in R functions are first-class objects. We can live with that and this won't 
+   Use lowercase letters and separate words with a dot. This allows to visually discriminate 
+   functions from arguments / variables. 
+   (Yes, in R functions are first-class objects. We can live with that and this won't 
    hurt or confuse us in 99.999% of cases. If you did not understand this subtle point, do not worry.) 
    Names have to be meaningful, they are important, hence, invest some time to find good, expressive names. 
    Don't make them too short, don't make them too long. Here is a rule of thump to decide whether 
