@@ -379,13 +379,13 @@ Stick to it if you collaborate with us on our packages.
    ```
 
    You should also check the validity of the input arguments of your function. This provides
-   usual feedback to client users when they make mistakes and can be even helpful for yourself and
+   useful feedback to client users when they make mistakes and can be even helpful for yourself and
    make bug detection easier. In order to make your life easier in that regard, 
-   [BBmisc](http://berndbischl.github.io/BBmisc/) provides the functions 
+   [BBmisc](https://github.com/berndbischl/BBmisc/) provides the functions 
    [checkArg](http://berndbischl.github.io/BBmisc/man/checkArg.html) and
    [checkListElementClass](http://berndbischl.github.io/BBmisc/man/checkListElementClass.html).
 
-   Here is the relevantg section from
+   Here is the relevant section from
    [clipString](https://github.com/berndbischl/BBmisc/blob/master/R/clipString.R)
    that performs these checks:
 
@@ -398,7 +398,7 @@ Stick to it if you collaborate with us on our packages.
      ...
    ```
 
-   Note that these check come with a certain (small) overhead, so you should maybe not perform them in 
+   Note that these checks come with a certain (small) overhead, so you should maybe not perform them in 
    fast running functions that get called a few thousand times in client code. We are currently
    writing a new, C-based arg-check system which will not have this overhead problem anymore: 
 
