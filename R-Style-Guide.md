@@ -37,7 +37,7 @@ Stick to it if you collaborate with us on our packages.
 1. **File names:**
    File names must always be meaningful. Don't make them too short, don't make them too long.
    No special characters or whitespaces occur in them. Stick to [a-z], [A-Z], [0-9] [_,-] nearly always.
-   Source files end in .R not .r or .txt or something else. Data files end in .RData, not .rdata or
+   Source files end in .R not .r or .txt or something else. R Data files end in .RData, not .rdata or
    .rda or something else.
 
 1. **Line length:**
@@ -80,10 +80,10 @@ Stick to it if you collaborate with us on our packages.
 
 1. **Always use TRUE and FALSE instead of T and F.**
 
-1. **Always write integers as 1L instead of 1.**
+1. **Always write integers as 1L instead of 1:**
    Because 1 actually means 1.0, a numeric, in R.
 
-1. **Write 1:3 instead of c(1:3).**
+1. **Write 1:3 instead of c(1:3):**
    1:3 is already an (integer) vector.
 
 1. **Assignment operator:**
