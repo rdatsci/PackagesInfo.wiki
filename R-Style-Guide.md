@@ -99,6 +99,11 @@ Stick to it if you collaborate with us on our packages.
    a <- 3
    ```
 
+  Here you can see that other people have the same preference and you can read arguments
+  in favor and against it in the discussion part:
+
+  http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs
+
 1. **Spacing around operators and commas:**
    Place one space on each side of most binary operators (=, ==, +, -, etc).
    FIXME: what when passing parameters in a function call?
@@ -288,8 +293,8 @@ Stick to it if you collaborate with us on our packages.
 1. **Use whitespace lines to structure your code:**
    Do not put arbitrary empty lines in your code, but instead use them sparsely to structure your
    code into "blocks of actions" that make sense. Usually, you want to put at least a short comment
-   line before such a block that explains its contents, see next point. 
-   This structuring guides the reader and allows him to catch his breath. 
+   line before such a block that explains its contents, see next point.
+   This structuring guides the reader and allows him to catch his breath.
 
 1. **Comments:**
    Use a single '#' (not two '##'), then one space, on the same level of indentation as
@@ -299,7 +304,7 @@ Stick to it if you collaborate with us on our packages.
    with short, precise lines of comments. Complicated stuff needs lengthier comments.
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad.
    Usually, it is good style to prefix smaller "blocks of code", e.g., half a page of a for-loop,
-   where you "do a certain thing" with 1-2 comment lines that explain what is going to happen now. 
+   where you "do a certain thing" with 1-2 comment lines that explain what is going to happen now.
 
 1. **Function names:**
    Functions are named in "verb style", written in camel case and the name begins
@@ -439,13 +444,13 @@ Stick to it if you collaborate with us on our packages.
 1. R scripts: _library_ / _require_ and _source_ statements.
    Always put these into a "header" block at the beginning of your scripts. First the
    _library_ statements, then the source _statements_. NEVER use absolute file paths
-   in your source statements. Define a project-related working directory 
+   in your source statements. Define a project-related working directory
    (usually either the top level directory or something like a "src" subdirectory of your project)
-   that all paths refer to and use relative paths. 
+   that all paths refer to and use relative paths.
    If that does not work for you for some reason, define ONE path variable at the beginning of your
-   script that can easily be changed in one place and use it with _file.path_. 
-   Note that this option is still worse than the one described before. 
-   
+   script that can easily be changed in one place and use it with _file.path_.
+   Note that this option is still worse than the one described before.
+
    Good:
    ```splus
    library(MASS)
@@ -455,7 +460,7 @@ Stick to it if you collaborate with us on our packages.
    source("bar.R")
    source("lib/helpers.R")
    ```
- 
+
    Somewhat worse alternative:
    ```splus
    source.path = "/home/bischl/myproject/src"
@@ -477,7 +482,7 @@ Stick to it if you collaborate with us on our packages.
 
    # and so on ad nauseam, we have all seen this
    ```
-   
+
    Some people prefer library("MASS") and require("MASS") to library(MASS) but I don't care and
    usually use the latter.
 
