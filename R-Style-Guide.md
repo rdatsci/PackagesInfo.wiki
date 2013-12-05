@@ -35,8 +35,10 @@ Stick to it if you collaborate with us on our packages.
    The same holds for file and directory names.
 
 1. **File names:**
-   File names end in .R and are meaningful. Don't make them too short, don't make them too long.
+   File names must always be meaningful. Don't make them too short, don't make them too long.
    No special characters or whitespaces occur in them. Stick to [a-z], [A-Z], [0-9] [_,-] nearly always.
+   Source files end in .R not .r or .txt or something else. Data files end in .RData, not .rdata or
+   .rda or something else.
 
 1. **Line length:**
    Maximum line length is somewhere between 80 and 100 characters.
@@ -75,6 +77,14 @@ Stick to it if you collaborate with us on our packages.
 
 1. **Strings**:
    Define strings like "hello" instead like 'hello'.
+
+1. **Always use TRUE and FALSE instead of T and F.**
+
+1. **Always write integers as 1L instead of 1.**
+   Because 1 actually means 1.0, a numeric, in R.
+
+1. **Write 1:3 instead of c(1:3).**
+   1:3 is already an (integer) vector.
 
 1. **Assignment operator:**
    Use = instead of <- for assignments.
@@ -275,6 +285,12 @@ Stick to it if you collaborate with us on our packages.
    x = 1; y = 2; z = 3
    ```
 
+1. **Use whitespace lines to structure your code:**
+   Do not put arbitrary empty lines in your code, but instead use them sparsely to structure your
+   code into "blocks of actions" that make sense. Usually, you want to put at least a short comment
+   line before such a block that explains its contents, see next point. 
+   This structuring guides the reader and allows him to catch his breath. 
+
 1. **Comments:**
    Use a single '#' (not two '##'), then one space, on the same level of indentation as
    the code you comment, to start a comment line.
@@ -282,6 +298,8 @@ Stick to it if you collaborate with us on our packages.
    Combine meaningful identifier names and well written code, which is as self-documenting as possible,
    with short, precise lines of comments. Complicated stuff needs lengthier comments.
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad.
+   Usually, it is good style to prefix smaller "blocks of code", e.g., half a page of a for-loop,
+   where you "do a certain thing" with 1-2 comment lines that explain what is going to happen now. 
 
 1. **Function names:**
    Functions are named in "verb style", written in camel case and the name begins
@@ -380,8 +398,8 @@ Stick to it if you collaborate with us on our packages.
 
    You should also check the validity of the input arguments of your function. This provides
    useful feedback to client users when they make mistakes and can be even helpful for yourself and
-   make bug detection easier. In order to make your life easier in that regard, 
-   [BBmisc](https://github.com/berndbischl/BBmisc/) provides the functions 
+   make bug detection easier. In order to make your life easier in that regard,
+   [BBmisc](https://github.com/berndbischl/BBmisc/) provides the functions
    [checkArg](http://berndbischl.github.io/BBmisc/man/checkArg.html) and
    [checkListElementClass](http://berndbischl.github.io/BBmisc/man/checkListElementClass.html).
 
@@ -396,11 +414,12 @@ Stick to it if you collaborate with us on our packages.
      checkArg(tail, "character", len=1L, na.ok=FALSE)
      checkArg(len, "integer", len=1L, na.ok=FALSE, lower=nchar(tail))
      ...
+   }
    ```
 
-   Note that these checks come with a certain (small) overhead, so you should maybe not perform them in 
+   Note that these checks come with a certain (small) overhead, so you should maybe not perform them in
    fast running functions that get called a few thousand times in client code. We are currently
-   writing a new, C-based arg-check system which will not have this overhead problem anymore: 
+   writing a new, C-based arg-check system which will not have this overhead problem anymore:
 
    https://github.com/mllg/checkr
 
@@ -416,6 +435,51 @@ Stick to it if you collaborate with us on our packages.
    If your function or source file covers 5000 lines of code
    (Have seen those. Not just once.)
    _you are doing it wrong_ - and your code will not be maintainable.
+
+1. R scripts: _library_ / _require_ and _source_ statements.
+   Always put these into a "header" block at the beginning of your scripts. First the
+   _library_ statements, then the source _statements_. NEVER use absolute file paths
+   in your source statements. Define a project-related working directory 
+   (usually either the top level directory or something like a "src" subdirectory of your project)
+   that all paths refer to and use relative paths. 
+   If that does not work for you for some reason, define ONE path variable at the beginning of your
+   script that can easily be changed in one place and use it with _file.path_. 
+   Note that this option is still worse than the one described before. 
+   
+   Good:
+   ```splus
+   library(MASS)
+   library(rpart)
+
+   source("foo.R")
+   source("bar.R")
+   source("lib/helpers.R")
+   ```
+ 
+   Somewhat worse alternative:
+   ```splus
+   source.path = "/home/bischl/myproject/src"
+   source(file.path(source.path, "foo.R"))
+   source(file.path(source.path, "bar.R"))
+   source(file.path(source.path, "lib", "helpers.R"))
+   ```
+
+   BAD DOG:
+   ```splus
+   source("C:/Documents and Settings/Joe/Desktop/myproject/foo.R")
+
+   x = 1
+   doIt(x)
+
+   library(rpart)
+
+   source("C:/Documents and Settings/Joe/Desktop/myproject/bar.R")
+
+   # and so on ad nauseam, we have all seen this
+   ```
+   
+   Some people prefer library("MASS") and require("MASS") to library(MASS) but I don't care and
+   usually use the latter.
 
 1. **Local helper functions defined in a parent function**:
    Can be OK, if the inner function is only used in this context and pretty simple. Otherwise try to avoid.
