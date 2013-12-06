@@ -6,16 +6,12 @@ Of course, such a style convention should have been defined on the language leve
 by R core. Unfortunately, it was not. So now every group or single package developer has their
 own style - or none at all.
 
-Good alternatives are available here:
+Good alternatives are
+* [Google's R Style Guide](http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml)
+* [R Style Guide by Hadley Wickham](http://adv-r.had.co.nz/Style.html) from his in-progress book **"Advanced R development"** and
+* the [R Coding Conventions](http://aroma-project.org/developers/RCC) by Henrik Bengtsson.
 
-Google: http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml
-
-Hadley: http://adv-r.had.co.nz/Style.html
-
-Henrik: http://aroma-project.org/developers/RCC
-
-FIXMEs:
-
+**FIXMEs:**
 - check the above sites for nice stuff I forgot
 
 In some cases I have shamelessly stolen from the guides above, and in quite a few places this
@@ -29,6 +25,7 @@ over where to place curly braces, better go away and talk to less weird guys.
 In summary, I am not proposing that this is the best set of rules that exists.
 What is important is that you follow SOME style set. What follows is our personal choice.
 Stick to it if you collaborate with us on our packages.
+
 
 1. **Language:**
    Code and documentation is always written in English, never in German, French or whatever.
@@ -98,11 +95,8 @@ Stick to it if you collaborate with us on our packages.
    ```splus
    a <- 3
    ```
-
-  Here you can see that other people have the same preference and you can read arguments
-  in favor and against it in the discussion part:
-
-  http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs
+  
+  Other people have the same preference and you can [read arguments in favor and against]   (http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs) it.
 
 1. **Spacing around operators and commas:**
    Place one space on each side of most binary operators (`=`, `==`, `+`, `-`, etc).
@@ -367,13 +361,9 @@ Stick to it if you collaborate with us on our packages.
    ```
 
 1. **Documenting and argument checks**:
-   Use roxygen2 to document your functions. Educate yourself here, see section "Documentation":
+   Use [roxygen2](http://cran.r-project.org/web/packages/roxygen2/index.html) to document your functions. A good starting point to get familiar with documenting R code is the documentation section of the [chapter about R package development](http://adv-r.had.co.nz/#package-development) from Hadleys book.
 
-   http://adv-r.had.co.nz/#package-development
-
-   A function is documented like this
-
-   https://github.com/berndbischl/BBmisc/blob/master/R/clipString.R
+   For example take a glance at the documentation of the [clipString function](https://github.com/berndbischl/BBmisc/blob/master/R/clipString.R) in the BBmisc package.
 
    See how we also document the argument and return types in a formal fashion? Always do that.
    Yes, R is a dynamically typed language but in more than 90% of my function definitions
@@ -425,9 +415,7 @@ Stick to it if you collaborate with us on our packages.
 
    Note that these checks come with a certain (small) overhead, so you should maybe not perform them in
    fast running functions that get called a few thousand times in client code. We are currently
-   writing a new, C-based arg-check system which will not have this overhead problem anymore:
-
-   https://github.com/mllg/checkr
+   writing [a new, C-based arg-check system](https://github.com/mllg/checkr) which will not have this overhead problem anymore.
 
 1. **Code distribution in files**:
    Try to put one single function definition into one .R file. Name the file like the function.
