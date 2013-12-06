@@ -106,7 +106,7 @@ Stick to it if you collaborate with us on our packages.
 
 1. **Spacing around operators and commas:**
    Place one space on each side of most binary operators (`=`, `==`, `+`, `-`, etc).
-   FIXME: what when passing parameters in a function call?
+   This also applies when passing named arguments to functions, e.g., `f(foo = 5)`.
    No space before a comma, one space after a comma.
 
    Good:
@@ -442,9 +442,9 @@ Stick to it if you collaborate with us on our packages.
    (Have seen those. Not just once.)
    _you are doing it wrong_ - and your code will not be maintainable.
 
-1. **R scripts: _library_ / _require_ and _source_ statements.**
+1. **R scripts: `library` / `require` and `source` statements.**
    Always put these into a "header" block at the beginning of your scripts. First the
-   `library` statements, then the source `statements`. NEVER use absolute file paths
+   `library` statements, then the `source` statements. NEVER use absolute file paths
    in your source statements. Define a project-related working directory
    (usually either the top level directory or something like a "src" subdirectory of your project)
    that all paths refer to and use relative paths.
