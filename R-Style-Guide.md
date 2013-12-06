@@ -76,7 +76,7 @@ Stick to it if you collaborate with us on our packages.
    ```
 
 1. **Strings**:
-   Define strings like "hello" instead like 'hello'.
+   Define strings with double quotes, so "hello" instead of 'hello'.
 
 1. **Always use TRUE and FALSE instead of T and F.**
 
@@ -156,7 +156,7 @@ Stick to it if you collaborate with us on our packages.
    The opening curly brace goes on the same line as the respective syntactic element it belongs to and
    never on its own line. Always have one space before the opening brace {.
    The closing curly brace } goes on its own line, except if it occurs before an _else_ statement,
-   see below.
+   see the following point on _if_ statements.
 
    Good:
    ```splus
@@ -250,7 +250,7 @@ Stick to it if you collaborate with us on our packages.
    longer and you "return" in multiple places.
    Deviate if your function is shorter, e.g., for short anonymous functions.
    If your function is more like a procedure, i.e., it has no meaningful return value,
-   use return invisible(NULL).
+   return invisible(NULL).
 
    Good:
    ```splus
@@ -332,7 +332,7 @@ Stick to it if you collaborate with us on our packages.
    (Yes, in R functions are first-class objects. We can live with that and this won't
    hurt or confuse us in 99.999% of cases. If you did not understand this subtle point, do not worry.)
    Names have to be meaningful, they are important, hence, invest some time to find good, expressive names.
-   Don't make them too short, don't make them too long. Here is a rule of thump to decide whether
+   Don't make them too short, don't make them too long. Here is a rule of thumb to decide whether
    a name should be shorter or longer: Is the variable used in various places of a long and complicated
    function after it was introduced? Make the name longer and very precise. Is the variable used in a
    local, very restricted context only and its meaning pretty clear from the context?
@@ -469,7 +469,7 @@ Stick to it if you collaborate with us on our packages.
    source(file.path(source.path, "lib", "helpers.R"))
    ```
 
-   BAD DOG:
+   Bad:
    ```splus
    source("C:/Documents and Settings/Joe/Desktop/myproject/foo.R")
 
