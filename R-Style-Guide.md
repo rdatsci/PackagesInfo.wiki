@@ -80,14 +80,14 @@ Stick to it if you collaborate with us on our packages.
 
 1. **Always use `TRUE` and `FALSE` instead of `T` and `F`.**
 
-1. **Always write integers as 1L instead of 1:**
-   Because 1 actually means 1.0, a numeric, in R.
+1. **Always write integers as `1L` instead of `1`:**
+   Because `1` actually means `1.0`, a numeric, in R.
 
-1. **Write 1:3 instead of c(1:3):**
-   1:3 is already an (integer) vector.
+1. **Write `1:3` instead of `c(1:3)`:**
+   `1:3` is already an (integer) vector.
 
 1. **Assignment operator:**
-   Use = instead of <- for assignments.
+   Use `=` instead of `<-` for assignments.
 
   Good:
    ```splus
@@ -105,7 +105,7 @@ Stick to it if you collaborate with us on our packages.
   http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs
 
 1. **Spacing around operators and commas:**
-   Place one space on each side of most binary operators (=, ==, +, -, etc).
+   Place one space on each side of most binary operators (`=`, `==`, `+`, `-`, etc).
    FIXME: what when passing parameters in a function call?
    No space before a comma, one space after a comma.
 
@@ -154,9 +154,9 @@ Stick to it if you collaborate with us on our packages.
 
 1. **Curly braces:**
    The opening curly brace goes on the same line as the respective syntactic element it belongs to and
-   never on its own line. Always have one space before the opening brace {.
-   The closing curly brace } goes on its own line, except if it occurs before an _else_ statement,
-   see the following point on _if_ statements.
+   never on its own line. Always have one space before the opening brace `{`.
+   The closing curly brace `}` goes on its own line, except if it occurs before an `else` statement,
+   see the following point on `if` statements.
 
    Good:
    ```splus
@@ -179,17 +179,17 @@ Stick to it if you collaborate with us on our packages.
    }
    ```
 
-1. **_if_, _for_, _while_ statements:**
-   Put a single space in between _if_, _while_, _repeat_ and
+1. **`if`, `for`, `while` statements:**
+   Put a single space in between `if`, `while`, `repeat` and
    its following, opening parenthesis (.
-   Do not write _if (ok == TRUE)_ if _ok_ already is a boolean value, write _if (ok)_.
+   Do not write `if (ok == TRUE)` if `ok` already is a boolean value, write `if (ok)`.
    If the body of the statement consists of only one line, the language allows us to omit the curly braces.
    This can be a good thing if it keeps the code together
-   (less scrolling = better reading and understanding), but you should only use this when the
-   code structure is very simple, not with, e.g., complicated, nested _if_ statements. If you use it,
+   (less scrolling is better reading and understanding), but you should only use this when the
+   code structure is very simple, not with, e.g., complicated, nested `if` statements. If you use it,
    always put the single line body on a separate line and indent it.
-   If in doubt, always use the braces. If you use curly braces with _else_, the curly brace before the
-   _else_ goes on the same line as the _else_.
+   If in doubt, always use the braces. If you use curly braces with `else`, the curly brace before the
+   `else` goes on the same line as the `else`.
 
    Good:
    ```splus
@@ -232,7 +232,8 @@ Stick to it if you collaborate with us on our packages.
    ```
 
 1. **No extra whitespaces for parenthesis:**
-   Do not put whitespaces before or after the parenthesis ( and ) when defining or calling functions.
+   Do not put whitespaces before or after the parenthesis `(` and `)` when defining or calling functions.
+
    Good:
    ```splus
    doIt(1, 4)
@@ -245,12 +246,12 @@ Stick to it if you collaborate with us on our packages.
    ```
 
 1. **Return statement:**
-   Try to explicitly use the return statement and do not rely on R's convention to return the value
+   Try to explicitly use the `return` statement and do not rely on R's convention to return the value
    of the last evaluated expression of the called function, especially if your function is
-   longer and you "return" in multiple places.
+   longer and you `return` in multiple places.
    Deviate if your function is shorter, e.g., for short anonymous functions.
    If your function is more like a procedure, i.e., it has no meaningful return value,
-   return invisible(NULL).
+   return `invisible(NULL)`.
 
    Good:
    ```splus
@@ -297,13 +298,13 @@ Stick to it if you collaborate with us on our packages.
    This structuring guides the reader and allows him to catch his breath.
 
 1. **Comments:**
-   Use a single '#' (not two '##'), then one space, on the same level of indentation as
+   Use a single `#` (not two `##`), then one space, on the same level of indentation as
    the code you comment, to start a comment line.
    Usually, you should not put a comment on the same line as the code you comment.
    Combine meaningful identifier names and well written code, which is as self-documenting as possible,
    with short, precise lines of comments. Complicated stuff needs lengthier comments.
    No or too few comments are bad, but too verbose or unnecessary comments are also (less) bad.
-   Usually, it is good style to prefix smaller "blocks of code", e.g., half a page of a for-loop,
+   Usually, it is good style to prefix smaller "blocks of code", e.g., half a page of a `for` loop,
    where you "do a certain thing" with 1-2 comment lines that explain what is going to happen now.
 
 1. **Function names:**
@@ -443,12 +444,12 @@ Stick to it if you collaborate with us on our packages.
 
 1. R scripts: _library_ / _require_ and _source_ statements.
    Always put these into a "header" block at the beginning of your scripts. First the
-   _library_ statements, then the source _statements_. NEVER use absolute file paths
+   `library` statements, then the source `statements`. NEVER use absolute file paths
    in your source statements. Define a project-related working directory
    (usually either the top level directory or something like a "src" subdirectory of your project)
    that all paths refer to and use relative paths.
    If that does not work for you for some reason, define ONE path variable at the beginning of your
-   script that can easily be changed in one place and use it with _file.path_.
+   script that can easily be changed in one place and use it with `file.path`.
    Note that this option is still worse than the one described before.
 
    Good:
@@ -483,7 +484,7 @@ Stick to it if you collaborate with us on our packages.
    # and so on ad nauseam, we have all seen this
    ```
 
-   Some people prefer library("MASS") and require("MASS") to library(MASS) but I don't care and
+   Some people prefer `library("MASS")` and `require("MASS")` to `library(MASS)`, but I don't care and
    usually use the latter.
 
 1. **Local helper functions defined in a parent function**:
@@ -493,7 +494,7 @@ Stick to it if you collaborate with us on our packages.
 
 1. **FIXMEs**:
    If you discover something bad or suspicious, and it is not a bug which you enter into the issue tracker,
-   comment the problem and add '#FIXME:'. Do not use 'TODO' instead.
+   comment the problem and add `#FIXME:` Do not use `TODO` instead.
    Be precise in the description and err on the side of verbosity, otherwise other people
    (possibly including yourself) will not understand what you meant when they read this in the future.
    If you use a proper editor, it will help you searching through these issues later.
