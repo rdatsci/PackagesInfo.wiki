@@ -442,7 +442,7 @@ Stick to it if you collaborate with us on our packages.
    (Have seen those. Not just once.)
    _you are doing it wrong_ - and your code will not be maintainable.
 
-1. R scripts: _library_ / _require_ and _source_ statements.
+1. **R scripts: _library_ / _require_ and _source_ statements.**
    Always put these into a "header" block at the beginning of your scripts. First the
    `library` statements, then the source `statements`. NEVER use absolute file paths
    in your source statements. Define a project-related working directory
@@ -494,7 +494,7 @@ Stick to it if you collaborate with us on our packages.
 
 1. **FIXMEs**:
    If you discover something bad or suspicious, and it is not a bug which you enter into the issue tracker,
-   comment the problem and add `#FIXME:` Do not use `TODO` instead.
+   comment the problem and add `# FIXME:` Do not use `TODO` instead.
    Be precise in the description and err on the side of verbosity, otherwise other people
    (possibly including yourself) will not understand what you meant when they read this in the future.
    If you use a proper editor, it will help you searching through these issues later.
