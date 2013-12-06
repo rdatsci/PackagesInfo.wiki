@@ -76,7 +76,7 @@ Stick to it if you collaborate with us on our packages.
    ```
 
 1. **Strings**:
-   Define strings with double quotes, so "hello" instead of 'hello'.
+   Define strings with double quotes, so `"hello"` instead of `'hello'`.
 
 1. **Always use TRUE and FALSE instead of T and F.**
 
