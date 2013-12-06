@@ -494,7 +494,7 @@ Stick to it if you collaborate with us on our packages.
 
 1. **FIXMEs**:
    If you discover something bad or suspicious, and it is not a bug which you enter into the issue tracker,
-   comment the problem and add `# FIXME:` Do not use `TODO` instead.
+   comment the problem and add `# FIXME:`. Do not use `TODO` instead.
    Be precise in the description and err on the side of verbosity, otherwise other people
    (possibly including yourself) will not understand what you meant when they read this in the future.
    If you use a proper editor, it will help you searching through these issues later.
