@@ -78,7 +78,7 @@ Stick to it if you collaborate with us on our packages.
 1. **Strings**:
    Define strings with double quotes, so `"hello"` instead of `'hello'`.
 
-1. **Always use TRUE and FALSE instead of T and F.**
+1. **Always use `TRUE` and `FALSE` instead of `T` and `F`.**
 
 1. **Always write integers as 1L instead of 1:**
    Because 1 actually means 1.0, a numeric, in R.
