@@ -95,7 +95,7 @@ Stick to it if you collaborate with us on our packages.
    ```splus
    a <- 3
    ```
-  
+
   Other people have the same preference and you can [read arguments in favor and against]   (http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs) it.
 
 1. **Spacing around operators and commas:**
@@ -244,36 +244,10 @@ Stick to it if you collaborate with us on our packages.
    of the last evaluated expression of the called function, especially if your function is
    longer and you `return` in multiple places.
    Deviate if your function is shorter, e.g., for short anonymous functions.
+   The basic distinction is whether you have used an imperative or a functional coding style
+   for the respective function. R allows both and I mix both styles heavily.
    If your function is more like a procedure, i.e., it has no meaningful return value,
    return `invisible(NULL)`.
-
-   Good:
-   ```splus
-   calculateStuff = function(n) {
-     if (n = 0)
-       return(-1)
-     y = 123
-     return(y)
-   }
-
-   sapply(1:10, function(x) x^2)
-
-   showStuffOnConsole = function() {
-     message("Hello")
-     invisible(NULL)
-   }
-   ```
-
-   Bad:
-   ```splus
-   calculateStuff = function(n) {
-     if (n = 0)
-       -1
-     y = 123
-   }
-
-   sapply(1:10, function(x) return(x^2))
-   ```
 
 1. **One command per line and semicolon**:
    Put every statement / command in its own line.
