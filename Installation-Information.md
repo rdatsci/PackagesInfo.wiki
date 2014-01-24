@@ -16,6 +16,8 @@ will install the current GitHub version. The GitHub README of the package should
 
 If the package contains C code and such stuff, Windows users must have [RTools](http://cran.r-project.org/bin/windows/Rtools/) installed and properly setup, i.e., the necessary executables must be in the PATH. 
 
+PLEASE NOTE that we check that packages work together with their dependencies (that we control) by checking them with TravisCI. Here we check the versions on GitHub. Official packages and dependency chains are of course checked by CRAN. In summary, this means that for a certain GitHub package to work you might need to manually install its dependencies from our GitHub pages. Again, stick to official CRAN versions of all packages UNLESS you really have a valid reason to use a non-official release.  
+
 Developers and Hackers
 ======================
 You can install a new package version after local code changes if you are in the checkout directory via
