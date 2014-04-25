@@ -9,7 +9,7 @@ Development Versions
 We take great care in making sure that the GitHub hosted version are all buildable and include documented and working code. But of course, sometimes things are simply not done - hence the term "development version" instead of "official release". But if you notice anything out of order, please inform the respective maintainer, possibly best by adding a issue in the respective tracker. We don't bite and value constructive criticism. 
 
 Simply running
-```r
+```splus
 devtools::install_github("the_package_name", username="the_github_user_who_hosts_the_package")
 ```
 will install the current GitHub version. The GitHub README of the package should include this line somewhere at the top of the page. 
@@ -21,7 +21,7 @@ PLEASE NOTE that we check that packages work together with their dependencies (t
 Developers and Hackers
 ======================
 You can install a new package version after local code changes if you are in the checkout directory via
-```r
+```splus
 devtools::install(".")
 ```
 Assuming you have a reasonably configured OS and R, you could also build and run tasks via the MAKEFILE.
