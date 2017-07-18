@@ -389,7 +389,7 @@ Stick to it if you collaborate with us on our packages.
 
    Note that these checks come with a certain (small) overhead, so you should maybe not perform them in
    fast running functions that get called a few thousand times in client code. We are currently
-   writing [a new, C-based arg-check system](https://github.com/mllg/checkr) which will not have this overhead problem anymore.
+   writing [a new, C-based arg-check system](https://github.com/mllg/checkmate) which will not have this overhead problem anymore.
 
 1. **Code distribution in files**:
    Try to put one single function definition into one .R file. Name the file like the function.
