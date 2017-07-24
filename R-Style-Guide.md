@@ -96,7 +96,7 @@ Stick to it if you collaborate with us on our packages.
    a <- 3
    ```
 
-  Other people have the same preference and you can [read arguments in favor and against]   (http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs) it.
+  Other people have the same preference and you can [read arguments in favor and against](http://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs) it.
 
 1. **Spacing around operators and commas:**
    Place one space on each side of most binary operators (`=`, `==`, `+`, `-`, etc).
