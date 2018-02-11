@@ -1,4 +1,4 @@
-Version 1.0, written by Bernd Bischl
+**Version 1.0, written by Bernd Bischl**
 
 Every programmer knows that code is read more than it is written. Not having a consistent coding style
 is error prone and annoying for the reader. It also looks very unprofessional.
@@ -348,20 +348,20 @@ Stick to it if you collaborate with us on our packages.
    ```splus
 
    A scalar integer parameter
-   #' @param n [\code{integer(1)}]\cr
+   #' @param n (`integer(1)`)\cr
    #'   My argument.
    #'   Default is 1.
 
    An integer vector of arbitrary size
-   #' @param x [\code{integer}]\cr
+   #' @param x ([integer])\cr
    #'   The vector.
 
    An S3 object of a class you defined in the same package.
-   #' @param obj [\code{\link{MyS3Class}}]\cr
+   #' @param obj ([MyS3Class}])\cr
    #'   A nice object.
 
    Data type for returned object.
-   #' @return [\code{integer(1)}]\cr
+   #' @return (`integer(1)`)\cr
    #'   Returns the length of the vector.
 
    ```
